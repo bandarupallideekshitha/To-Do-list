@@ -1,0 +1,122 @@
+
+
+/* Background design */
+
+/* General page design */
+body {
+    background: linear-gradient(135deg, #fce4ec, #e1bee7);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Main container */
+.container {
+    background: white;
+    max-width: 500px;
+    margin: 70px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h1 {
+    color: #e91e63;
+    text-align: center;
+    font-size: 32px;
+}
+
+/* Paragraph */
+p {
+    color: #888;
+    text-align: center;
+}
+
+/* Input section */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Input box */
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 2px solid #f8bbd0;
+    border-radius: 10px;
+    outline: none;
+}
+
+/* Buttons */
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover */
+button:hover {
+    background: #c2185b;
+}
+
+/* Task list */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+/* Individual task */
+li {
+    background: #fff1f5;
+    margin-bottom: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Task text */
+li span {
+    flex: 1;
+}
+
+/* Checkbox */
+li input[type="checkbox"] {
+    accent-color: #e91e63;
+}
+
+/* Edit button */
+li button:first-of-type {
+    background: #7e57c2;
+}
+
+/* Delete button */
+li button:last-of-type {
+    background: #ef5350;
+}
+
+/* Mobile design */
+@media (max-width: 480px) {
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    li {
+        flex-wrap: wrap;
+    }
+}
