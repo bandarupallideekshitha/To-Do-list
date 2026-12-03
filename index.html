@@ -6,68 +6,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My To-Do List</title>
 
+    <!-- Apply saved theme before the page paints (prevents a flash) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+            } catch (e) {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <main class="app">
 
-        <h1>My To-Do List 🌸</h1>
+        <header class="app-header">
+            <div>
+                <h1>My To-Do List 🌸</h1>
+                <p class="today" id="todayLabel"></p>
+            </div>
+            <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch theme"></button>
+        </header>
 
-        <p>Organize your day, one task at a time!</p>
-        <div class="input-section">
+        <div class="panel">
 
-    <input type="text" id="taskInput" placeholder="Enter your task...">
+            <!-- Progress -->
+            <section class="progress" aria-label="Progress">
+                <div class="progress-top">
+                    <p id="progressText">No tasks yet</p>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tasks completed">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <dl class="stats">
+                    <div>
+                        <dt>Total</dt>
+                        <dd id="totalTasks">0</dd>
+                    </div>
+                    <div>
+                        <dt>Completed</dt>
+                        <dd id="completedTasks">0</dd>
+                    </div>
+                    <div>
+                        <dt>Pending</dt>
+                        <dd id="pendingTasks">0</dd>
+                    </div>
+                </dl>
+            </section>
 
-<select id="taskPriority">
-    <option value="High">🔴 High</option>
-    <option value="Medium" selected>🟡 Medium</option>
-    <option value="Low">🟢 Low</option>
-</select>
-<input type="date" id="taskDate">
+            <!-- Add task -->
+            <form id="taskForm" class="add-form" novalidate>
+                <label class="sr-only" for="taskInput">Task</label>
+                <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="120" autocomplete="off">
+                <p class="form-error" id="formError" role="alert" hidden>Type a task before adding it.</p>
 
-<button onclick="addTask()">Add Task</button>
-</div>
-<div class="task-stats">
+                <div class="add-row">
+                    <label class="field">
+                        <span>Priority</span>
+                        <select id="taskPriority">
+                            <option value="High">🔴 High</option>
+                            <option value="Medium" selected>🟡 Medium</option>
+                            <option value="Low">🟢 Low</option>
+                        </select>
+                    </label>
 
-    <div class="stat-box">
-        <h2 id="totalTasks">0</h2>
-        <p>Total Tasks</p>
-    </div>
+                    <label class="field">
+                        <span>Due date</span>
+                        <input type="date" id="taskDate">
+                    </label>
 
-    <div class="stat-box">
-        <h2 id="completedTasks">0</h2>
-        <p>Completed</p>
-    </div>
+                    <button type="submit" class="btn-primary">Add task</button>
+                </div>
+            </form>
 
-    <div class="stat-box">
-        <h2 id="pendingTasks">0</h2>
-        <p>Pending</p>
-    </div>
+            <!-- Filters and sorting -->
+            <div class="toolbar">
+                <div class="filters" role="group" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+                        All <span class="count" id="countAll">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">
+                        Pending <span class="count" id="countPending">0</span>
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">
+                        Completed <span class="count" id="countCompleted">0</span>
+                    </button>
+                </div>
 
-</div>
+                <label class="sort">
+                    <span class="sr-only">Sort tasks</span>
+                    <select id="sortSelect">
+                        <option value="newest">Newest first</option>
+                        <option value="due">Due date</option>
+                        <option value="priority">Priority</option>
+                    </select>
+                </label>
+            </div>
 
-<div class="filter-section">
+            <!-- Task list -->
+            <ul id="taskList" class="task-list"></ul>
 
-    <button onclick="filterTasks('all')">All Tasks</button>
+            <div class="empty" id="emptyState" hidden>
+                <p class="empty-title" id="emptyTitle"></p>
+                <p class="empty-text" id="emptyText"></p>
+            </div>
 
-    <button onclick="filterTasks('pending')">Pending</button>
+            <!-- Footer actions -->
+            <footer class="list-footer">
+                <button type="button" class="btn-text" id="clearCompleted">Clear completed</button>
+                <button type="button" class="btn-text danger" id="clearAll">Clear all tasks</button>
+            </footer>
 
-    <button onclick="filterTasks('completed')">Completed</button>
+        </div>
+    </main>
 
-</div>
-
-<ul id="taskList"></ul>
-<button onclick="clearAllTasks()" class="clear-button">
-    Clear All Tasks
-</button>
-    </div>
-
-    <script src="script.js"></script>
-
-</body>
-</html>
+    <!-- Message bar (with Undo) -->
